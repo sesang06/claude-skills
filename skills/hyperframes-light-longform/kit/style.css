@@ -1,0 +1,83 @@
+/*
+ * 밝은 롱폼 스타일 키트 — '시로 파인튜닝'(~\.hyperframes-studio\시로 파인튜닝) index.html에서 뽑음.
+ * 루트 index.html의 <style> 안에 이 내용을 그대로 붙인다 (HyperFrames는 루트 head의 스타일이 모든 장면에 적용된다).
+ * 글꼴 파일은 프로젝트 assets/fonts/에 복사해 둔다 (SKILL.md 1단계). 서브 컴포지션 <style> 맨 위에도 @font-face 다섯 줄을 똑같이 넣는다.
+ */
+
+/* 글꼴: 옴니고딕 다섯 굵기. 코드·숫자도 같은 글꼴 */
+@font-face { font-family: "OmniGothic"; src: url("assets/fonts/OmniGothic-015.ttf") format("truetype"); font-weight: 100 349; }
+@font-face { font-family: "OmniGothic"; src: url("assets/fonts/OmniGothic-025.ttf") format("truetype"); font-weight: 350 449; }
+@font-face { font-family: "OmniGothic"; src: url("assets/fonts/OmniGothic-035.ttf") format("truetype"); font-weight: 450 599; }
+@font-face { font-family: "OmniGothic"; src: url("assets/fonts/OmniGothic-045.ttf") format("truetype"); font-weight: 600 749; }
+@font-face { font-family: "OmniGothic"; src: url("assets/fonts/OmniGothic-055.ttf") format("truetype"); font-weight: 750 1000; }
+
+/* LOOK: 따뜻한 종이색 바탕, 흰 카드, 숫자는 크게. 강조색(--accent-*)은 영상마다 바꾼다 */
+:root {
+  --ground: #f4f2ed;
+  --ink: #141416;
+  --muted: #6b6b73;
+  --line: #e2ded5;
+  --card: #ffffff;
+  --code: #17171b;
+  --accent-a: #16a34a; /* 바탕 번짐 1 · 주 강조 */
+  --accent-b: #2f6feb; /* 바탕 번짐 2 · 보조 강조 */
+  --font-display: "OmniGothic", sans-serif;
+  --font-code: "OmniGothic", sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+#root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: var(--font-display); color: var(--ink); }
+
+/* 바탕: 종이색 + 점 격자 + 천천히 움직이는 색 번짐 두 개 (움직임은 template-index.html 타임라인) */
+#bg { position: absolute; inset: 0; background: var(--ground); overflow: hidden; }
+#bg-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(20, 20, 22, 0.09) 1.6px, transparent 1.7px);
+  background-size: 36px 36px; }
+.bg-blob { position: absolute; width: 1300px; height: 1300px; border-radius: 50%; }
+#bg-blob-a { left: -380px; top: -520px; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-a) 16%, transparent), transparent); }
+#bg-blob-b { left: 1100px; top: 260px; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-b) 13%, transparent), transparent); }
+
+/* 태그 칩 (ui.js chip): 진한 글자 + 옅은 바탕 + 중간 테두리. --c 한 색으로 */
+.hf-chip { display: inline-block; padding: 0.06em 0.5em; margin: 0 0.25em 0 0; border-radius: 0.45em;
+  font-family: var(--font-code); font-weight: 700; font-size: 0.8em; line-height: 1.4;
+  color: var(--c); background: color-mix(in srgb, var(--c) 13%, white); border: 2px solid color-mix(in srgb, var(--c) 45%, white);
+  vertical-align: 0.08em; }
+.hf-chip-signal { border-style: dashed; }
+.hf-seg { display: inline; }
+
+/* 나노 바나나로 만든 흰 바탕 jpg 아이콘은 곱하기로 바탕에 녹인다 */
+.hf-icon { mix-blend-mode: multiply; }
+
+/* shadcn/ui 토큰 (new-york-v4 neutral). 1920 화면에 맞게 반경만 키움 */
+:root { --sc-primary: #171717; --sc-primary-fg: #fafafa; --sc-secondary: #f0f0f0; --sc-secondary-fg: #171717;
+  --sc-muted: #ececec; --sc-muted-fg: #737373; --sc-border: #e5e5e5; --sc-radius: 24px; }
+
+/* 얼굴 = shadcn Avatar (shadcn/avatar.json): relative flex shrink-0 overflow-hidden rounded-full + AvatarImage aspect-square size-full */
+.ui-avatar { position: relative; display: inline-flex; flex-shrink: 0; overflow: hidden; border-radius: 9999px; user-select: none;
+  vertical-align: middle; background: var(--sc-muted); }
+.ui-avatar-image { display: block; aspect-ratio: 1 / 1; width: 100%; height: 100%; object-fit: cover; }
+.ui-avatar-logo .ui-avatar-image { object-fit: contain; padding: 20%; box-sizing: border-box; }
+.ui-avatar-spacer { display: inline-block; flex-shrink: 0; width: var(--ui-avatar, 84px); }
+
+/* 카드 = shadcn Card (bg-card rounded-xl border shadow-sm). 카드 모양은 모두 이 변수만 쓴다.
+   강조는 테두리를 바꾸지 말고 ring: box-shadow: 0 0 0 3px 색, var(--ui-card-shadow) */
+:root { --ui-card-radius: var(--sc-radius); --ui-card-border: 1px solid var(--sc-border);
+  --ui-card-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.08); }
+.ui-card { background: var(--card); border: var(--ui-card-border); border-radius: var(--ui-card-radius); box-shadow: var(--ui-card-shadow); }
+.ui-card-header { padding: 28px 32px 0; }
+.ui-card-title { font-size: 34px; font-weight: 750; line-height: 1.2; }
+.ui-card-desc { margin-top: 6px; font-size: 24px; color: var(--sc-muted-fg); }
+.ui-card-content { padding: 22px 32px 30px; }
+
+/* 채팅 = shadcn-chat ChatMessageList + ChatBubble (shadcn/chat-bubble.tsx)
+   sent = 오른쪽·진한(나/개발자), received = 왼쪽·연한(캐릭터·모델), .ui-bubble-sys = 얼굴 없는 입력 신호(점선) */
+.ui-chat { display: flex; flex-direction: column; gap: 22px; }
+.ui-bubble { position: relative; display: flex; align-items: flex-end; gap: 16px; max-width: var(--ui-bubble-max, 60%); }
+.ui-bubble .ui-avatar { width: var(--ui-avatar, 84px) !important; height: var(--ui-avatar, 84px) !important; }
+.ui-bubble.received { align-self: flex-start; }
+.ui-bubble.sent { align-self: flex-end; flex-direction: row-reverse; }
+.ui-bubble-message { min-width: 0; max-width: 100%; padding: 0.55em 0.85em; overflow-wrap: break-word; white-space: pre-wrap; line-height: 1.45; }
+.received .ui-bubble-message { background: var(--sc-secondary); color: var(--sc-secondary-fg);
+  border-radius: var(--sc-radius) var(--sc-radius) var(--sc-radius) 0; }
+.sent .ui-bubble-message { background: var(--sc-primary); color: var(--sc-primary-fg);
+  border-radius: var(--sc-radius) var(--sc-radius) 0 var(--sc-radius); }
+.ui-bubble .ui-bubble-message.ui-bubble-sys { background: transparent; color: var(--sc-muted-fg); border: 2px dashed #cfcfcf; }

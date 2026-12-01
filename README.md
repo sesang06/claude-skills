@@ -1,0 +1,39 @@
+# claude-skills
+
+영상 작업(Motion Canvas 숏츠, HyperFrames, Premiere 후처리)에 쓰는 Claude 전역 스킬 모음.
+이 저장소 하나를 `~/.claude/skills`와 `~/.agents/skills` 두 곳에 junction으로 연결해서 쓴다.
+스킬을 고치면 두 곳에 같이 반영되고, 바뀐 내용은 이 저장소에 커밋한다.
+
+## 스킬
+
+| 스킬 | 용도 |
+|---|---|
+| `hyperframes-house-rules` | HyperFrames 작업 공통 규칙. `~/.hyperframes-studio/CLAUDE.md`가 불러온다 |
+| `hyperframes-light-longform` | 밝은 HyperFrames 롱폼 스타일과 `kit/` |
+| `shorts-landscape` | 세로 숏츠를 가로(1920x1080)판으로 옮기는 절차 |
+| `shorts-compilation` | 숏츠 (가로) 시퀀스를 이어 붙인 Premiere 합본과 챕터 |
+| `premiere-post-edit` | Premiere 편집 뒤 소재 복사·이름 정리·경로 재연결 |
+| `shorts-linebreak` | 쇼츠 자막용 구절 줄나눔 |
+| `reference-links` | 대본 속 URL 정리 |
+
+`premiere-post-edit`, `shorts-compilation`, `shorts-landscape`에는 `F:\숏츠 편집\` 같은
+작성자 PC의 드라이브 경로가 들어 있다. 다른 PC에서는 그 경로를 자기 환경에 맞게 읽어야 한다.
+
+## 설치
+
+```powershell
+git clone https://github.com/sesang06/claude-skills.git "$env:USERPROFILE\claude-skills"
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\claude-skills\install.ps1"
+```
+
+- 같은 이름의 기존 스킬 폴더는 지우지 않고 `~/claude-skills-backup/<시각>/`으로 옮긴다.
+- 여러 번 실행해도 된다. 새 스킬을 `skills/`에 추가한 뒤 다시 실행하면 연결된다.
+- 저장소 위치는 어디든 상관없다. 스크립트가 자기 위치를 기준으로 연결한다.
+
+## 스킬 추가·수정
+
+1. `skills/<이름>/SKILL.md`를 만들거나 고친다. `~/.claude/skills/<이름>`에서 고쳐도 같은 파일이다.
+2. 새 스킬이면 `install.ps1`을 다시 실행한다.
+3. 커밋하고 push한다. 다른 PC에서는 `git pull`만 하면 된다.
+
+`~/.claude/skills/synced`(claude.ai가 동기화하는 스킬)는 이 저장소에 넣지 않는다.

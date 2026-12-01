@@ -1,0 +1,39 @@
+<template>
+<style>
+  @font-face { font-family: "OmniGothic"; src: url("assets/fonts/OmniGothic-015.ttf") format("truetype"); font-weight: 100 349; }
+  @font-face { font-family: "OmniGothic"; src: url("assets/fonts/OmniGothic-025.ttf") format("truetype"); font-weight: 350 449; }
+  @font-face { font-family: "OmniGothic"; src: url("assets/fonts/OmniGothic-035.ttf") format("truetype"); font-weight: 450 599; }
+  @font-face { font-family: "OmniGothic"; src: url("assets/fonts/OmniGothic-045.ttf") format("truetype"); font-weight: 600 749; }
+  @font-face { font-family: "OmniGothic"; src: url("assets/fonts/OmniGothic-055.ttf") format("truetype"); font-weight: 750 1000; }
+  #s1-root { position: absolute; inset: 0; overflow: hidden; color: var(--ink); font-family: "OmniGothic", sans-serif; }
+
+  /* 장면 영역: 롱폼 안전 영역 y 175–950 안. 글자는 짧은 라벨만, 설명은 내레이션 몫 */
+  .s1-chat { position: absolute; left: 160px; top: 200px; width: 1100px; font-size: 34px; --ui-avatar: 84px; --ui-bubble-max: 72%; }
+</style>
+
+<div id="s1-root" data-composition-id="s1" data-start="0" data-duration="60" data-width="1920" data-height="1080">
+  <div id="s1-chat" class="s1-chat ui-chat"></div>
+</div>
+
+<script>
+(function () {
+  const U = window.HFUI;
+  // 장면 안의 비트 — 내레이션에 맞춰 이 값만 바꾼다
+  const CUES = { "chat-in": 1 };
+
+  const LINES = [
+    ["sent", "assets/faces/dev.png", "오늘 뭐 했어?"],
+    ["received", "assets/faces/char.png", "[pleasure] 데이터 정리했지."],
+  ];
+  document.querySelector("#s1-chat").innerHTML = LINES.map(([v, face, text], i) =>
+    U.bubble(v, U.face(face, 84), v === "received" ? U.markup(text) : U.esc(text), { cls: "s1-msg", id: `s1-m-${i}` })).join("");
+
+  const tl = gsap.timeline({ paused: true });
+  Object.entries(CUES).forEach(([k, v]) => tl.addLabel(k, v));
+  document.querySelectorAll(".s1-msg").forEach((m, i) =>
+    tl.fromTo(m, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, CUES["chat-in"] + i * 0.6));
+  tl.set({}, {}, 60);
+  window.__timelines["s1"] = tl;
+})();
+</script>
+</template>
