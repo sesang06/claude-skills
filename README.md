@@ -20,6 +20,8 @@
 
 `premiere-post-edit`, `shorts-compilation`, `shorts-landscape`에는 `F:\숏츠 편집\` 같은
 작성자 PC의 드라이브 경로가 들어 있다. 다른 PC에서는 그 경로를 자기 환경에 맞게 읽어야 한다.
+세 스킬이 쓰는 Premiere 프로젝트 도구(파이썬 스크립트, 작업 기록 `HANDOVER.md`)는
+`skills/shorts-landscape/tools/`에 있다. 실행하려면 Python 3가 필요하다.
 
 `dubbing-fix`, `live-subtitle`은 스킬 파일만 여기 있고, 실행하는 파이썬 스크립트(`dubfix/`, `livesub/`)와
 `.venv`, API 키 `.env`는 `~/필사` 작업 폴더에 있다. 그 폴더가 없는 PC에서는 동작하지 않는다.

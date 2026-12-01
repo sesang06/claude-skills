@@ -13,8 +13,12 @@ description: 세로 숏츠(1080x1920)를 먼저 만들고 롱폼용 '<제목> (�
   예전 통합 마스터 `베지에 곡선*.prproj`는 2026-10-19 사용자 요청으로 `F:\숏츠 편집\_안씀\`으로 옮겼다. 더 이상 쓰거나 고치지 않는다(아래 "마스터"는 해당 청크로 읽는다).
 - 여러 (가로)를 이어 붙인 합본은 `shorts-compilation` 스킬(`합본 N.prproj`).
 - 소스 폴더: `F:\숏츠 편집\베지에 곡선 소스\<번호> <제목>\` (내레이션은 `<제목> 내레이션.mp3`, 자막 `<제목> 자막.srt`).
-- 도구와 상세 기록: `F:\숏츠 편집\_가로전환_도구\` 와 `HANDOVER.md` (작업마다 새 절을 덧붙인다).
-- 번호 목록: `_가로전환_도구\export_list.json`. 중간 삽입은 `128-1`, `128-2`처럼 붙인다(기존 번호를 밀지 않음).
+- 도구와 상세 기록: 이 스킬의 `tools\` 폴더(`~\.claude\skills\shorts-landscape\tools\`)와 그 안의 `HANDOVER.md` (작업마다 새 절을 덧붙인다).
+  현재 위치는 `F:\숏츠 편집`으로 두고 스크립트를 전체 경로로 부른다(아래 `relink.py` 같은 이름은 모두 이 폴더의 파일):
+  `$T = "$env:USERPROFILE\.claude\skills\shorts-landscape\tools"; python -I "$T\relink.py" ...`
+  2026-12-01까지는 `F:\숏츠 편집\_가로전환_도구\`에 있었다.
+  작업 대상(청크·`_백업\`·소스 폴더)은 그대로 `F:\숏츠 편집\` 아래다.
+- 번호 목록: `tools\export_list.json`. 중간 삽입은 `128-1`, `128-2`처럼 붙인다(기존 번호를 밀지 않음).
 - 가로 규격 기준 시퀀스: 청크 4의 `노가다를 없애는 게임의 보상 설계법 (가로)` (186, 사용자가 직접 만든 것). 186 자체는 고치지 않는다.
 - Motion Canvas: `~\WebstormProjects\examples\examples\anniversary` (가로 사본은 `*-landscape.ts/.tsx`).
 - manim: `~\PycharmProjects\manim` (`.venv\Scripts\manim.exe`, 가로판은 `*_landscape.py`가 세로 클래스를 상속).
