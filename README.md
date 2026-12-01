@@ -15,9 +15,14 @@
 | `premiere-post-edit` | Premiere 편집 뒤 소재 복사·이름 정리·경로 재연결 |
 | `shorts-linebreak` | 쇼츠 자막용 구절 줄나눔 |
 | `reference-links` | 대본 속 URL 정리 |
+| `dubbing-fix` | 더빙 녹음에서 꼬인 재시도를 잘라 마지막 테이크만 남기기 |
+| `live-subtitle` | 라이브 녹화 → 롱폼 SRT 자막 → Premiere 프로젝트 |
 
 `premiere-post-edit`, `shorts-compilation`, `shorts-landscape`에는 `F:\숏츠 편집\` 같은
 작성자 PC의 드라이브 경로가 들어 있다. 다른 PC에서는 그 경로를 자기 환경에 맞게 읽어야 한다.
+
+`dubbing-fix`, `live-subtitle`은 스킬 파일만 여기 있고, 실행하는 파이썬 스크립트(`dubfix/`, `livesub/`)와
+`.venv`, API 키 `.env`는 `~/필사` 작업 폴더에 있다. 그 폴더가 없는 PC에서는 동작하지 않는다.
 
 ## 설치
 
