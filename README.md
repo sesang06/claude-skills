@@ -10,6 +10,7 @@
 |---|---|
 | `hyperframes-house-rules` | HyperFrames 작업 공통 규칙. `~/.hyperframes-studio/CLAUDE.md`가 불러온다 |
 | `hyperframes-light-longform` | 밝은 HyperFrames 롱폼 스타일과 `kit/` |
+| `hyperframes-sfx` | earshot 효과음을 움직임에 맞춰 배치, 영상과 분리된 효과음 WAV(+더빙 WAV, 영상 시각 SRT)로 뽑기 |
 | `shorts-landscape` | 세로 숏츠를 가로(1920x1080)판으로 옮기는 절차 |
 | `shorts-compilation` | 숏츠 (가로) 시퀀스를 이어 붙인 Premiere 합본과 챕터 |
 | `premiere-post-edit` | Premiere 편집 뒤 소재 복사·이름 정리·경로 재연결 |
