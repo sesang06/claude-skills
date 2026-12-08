@@ -25,10 +25,10 @@ import numpy as np
 
 SR = 48000
 FRAME = 1 / 30
-VOL = {"seam": 0.55, "move": 0.3, "pop": 0.32, "click": 0.6, "rise": 0.5, "whoosh": 0.4}
+VOL = {"seam": 0.55, "move": 0.3, "pop": 0.32, "click": 0.6, "rise": 0.5, "whoosh": 0.4, "flip": 0.3}
 # 배치 종류 → 소리 묶음(앞에서부터 있는 것)
 MAP = {"seam-pop": ["swoosh-in", "swoosh", "whoosh"], "seam": ["whoosh"], "move": ["whoosh"],
-       "pop": ["pop"], "click": ["click"], "rise": ["rise"], "whoosh": ["whoosh"]}
+       "pop": ["pop"], "click": ["click"], "rise": ["rise"], "whoosh": ["whoosh"], "flip": ["swoosh-in", "swoosh", "whoosh"]}
 
 
 def attrs(tag):
@@ -102,6 +102,8 @@ def main():
             if k == "move" and e.get("dur", 0.8) >= 0.6: hits.append((start + t + e.get("dur", 0.8) / 2, "move"))
             elif k == "enter:pop": hits.append((start + t + 0.06, "pop"))
             elif k == "enter:zoom": hits.append((start + t + 0.12, "pop"))
+            elif k == "cameo:flip": hits.append((start + t + 0.14, "flip"))  # 자캐 포즈 전환(옆면이 되는 순간)
+            elif k == "cameo:pop": hits.append((start + t + 0.1, "pop"))
 
     # 손으로 지정한 것(클릭, 섬광 등)
     for x in cfg.get("extra", []):
