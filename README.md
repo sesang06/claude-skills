@@ -32,7 +32,19 @@
 
 ## 제작 샘플
 
-`youtube-thumbnail`로 만든 썸네일 시안 15장(주제: 프로그래밍 언어). 형식마다 주제에 맞게 구상하고 HTML을 따로 짰고, 언어 로고는 theSVG, 05, 11, 14의 배경은 Unsplash 사진이다. 구상 계획은 [`kit/example-lang/PLAN.md`](skills/youtube-thumbnail/kit/example-lang/PLAN.md).
+화면 그대로 찍은 최종본만 올렸다(슬라이드에 쓴 이미지 원본, 글꼴 파일은 없음). 각 폴더의 README에서 장마다 넘겨 보거나 PDF로 연다.
+
+**발표 슬라이드** (`presentation` 스킬, reveal.js + Vite, 옴니고딕)
+
+| 덱 | 장수 | 보기 |
+|---|---|---|
+| 코딩 테스트 | 23 | [슬라이드](samples/presentation/coding-test/README.md), [PDF](samples/presentation/coding-test/coding-test.pdf) |
+| 게임 훈수 | 33 | [슬라이드](samples/presentation/game-feedback/README.md), [PDF](samples/presentation/game-feedback/game-feedback.pdf) |
+| 프로그래밍 언어 | 20 | [슬라이드](samples/presentation/programming-language/README.md), [PDF](samples/presentation/programming-language/programming-language.pdf) |
+
+[![프로그래밍 언어 표지](samples/presentation/programming-language/01.jpg)](samples/presentation/programming-language/README.md)
+
+**썸네일 시안** (`youtube-thumbnail` 스킬, 주제: 프로그래밍 언어). 형식마다 주제에 맞게 구상하고 HTML을 따로 짰다. 언어 로고는 theSVG, 05, 11, 14의 배경은 Unsplash 사진. 구상 계획은 [`PLAN.md`](skills/youtube-thumbnail/kit/example-lang/PLAN.md), 한 장씩 크게 보기는 [여기](samples/thumbnails/programming-language/README.md).
 
 ![썸네일 시안 15장](skills/youtube-thumbnail/references/example-contact-sheet.png)
 
