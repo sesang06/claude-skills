@@ -69,4 +69,4 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\claude-skills\install
 
 `presentation`, `youtube-thumbnail`은 글꼴 파일을 담지 않는다. 옴니고딕은 사용자 라이선스 글꼴이고,
 썸네일용 무료 글꼴은 `youtube-thumbnail/SKILL.md`의 받는 곳에서 각자 받는다.
-`youtube-thumbnail/references/thumbnail-formats-15-*.jpg`(The Retention Lab 그림)도 저장소에 넣지 않는다.
+`youtube-thumbnail/references/thumbnail-formats-15-*.jpg`는 썸네일 형식 레퍼런스로 함께 둔다(출처: The Retention Lab, theretentionlab.com/thumbnail).

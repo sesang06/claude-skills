@@ -9,7 +9,7 @@ description: 유튜브 썸네일 시안 만들기. 영상 주제와 대본을 �
 - **레퍼런스는 The Retention Lab "15 Thumbnail Formats" 두 장이다. 모든 시안은 이 그림의 형식 규칙을 따른다.** 작업을 시작할 때마다 먼저 두 장을 열어 본다:
   - `references/thumbnail-formats-15-examples.jpg`: 실제 썸네일판 (MrBeast 등 실제 사례)
   - `references/thumbnail-formats-15-silhouette.jpg`: 구도만 남긴 실루엣판 (남색 바탕, 보라 실루엣, 노랑 강조)
-  - 원본: theretentionlab.com/thumbnail (무료 자료). 남의 저작물이라 GitHub 저장소에는 넣지 않고 이 PC의 스킬 폴더에만 둔다. 파일이 없으면 작업 전에 사용자에게 두 장을 받아 그 자리에 저장한다.
+  - 출처: The Retention Lab, theretentionlab.com/thumbnail (무료 자료). 참고용으로 저장소에 함께 둔다.
   - 형식마다 지킬 구도 규칙은 아래 "15가지 형식" 표에 옮겨 두었다. 계획(PLAN.md)의 각 줄과 검토 때 이 표와 그림에 대 본다. 규칙을 벗어나면 이유를 PLAN.md에 적는다.
 - **고정 템플릿에 글귀만 바꿔 끼우지 않는다.** 주제마다 15가지 형식 각각에 맞는 장면을 **그때그때 구상하고 계획한 다음**, 형식마다 HTML 파일을 새로 짠다. `kit/example-lang/`은 예시일 뿐 복사해서 쓰는 틀이 아니다.
 - **보여 주기 전에 내가 먼저 본다.** 찍어서 직접 보고 → 넘침, 겹침(제목이나 로고가 캐릭터 얼굴, 손을 가림), 잘림, 작은 글자, 안 보이는 장식을 고치고 → 다시 찍어 확인한다. 그다음 **형식마다 어울리는 글꼴과 제목 효과를 다시 골라** 한 번 더 찍어 확인한다. 이 두 번을 거친 다음에 보여 준다.
@@ -55,7 +55,7 @@ description: 유튜브 썸네일 시안 만들기. 영상 주제와 대본을 �
 - **기타:** `.dev`(자캐), `.svgcard` + `data-svg="../assets/x.svg"`(kit.js가 인라인으로 넣어 SVG 글자에 웹폰트가 먹게), `.bubble`(말풍선, `--tail`로 꼬리 위치), `.band`(라임 띠).
 
 ## 15가지 형식 (참고 그림의 규칙을 기본으로 따른다)
-**시작할 때마다 참고 그림 두 장을 먼저 열어 본다:** `references/thumbnail-formats-15-silhouette.jpg`(구도만 남긴 실루엣판), `references/thumbnail-formats-15-examples.jpg`(실제 썸네일판). The Retention Lab 저작물이라 저장소에는 없고 이 PC의 스킬 폴더에만 있다. 없으면 사용자에게 받아 그 자리에 둔다. 구상(PLAN.md)과 검토 때 형식마다 아래 규칙을 하나씩 대 보고, 어긋나면 고치거나 이유를 PLAN.md에 적는다.
+**시작할 때마다 참고 그림 두 장을 먼저 열어 본다:** `references/thumbnail-formats-15-silhouette.jpg`(구도만 남긴 실루엣판), `references/thumbnail-formats-15-examples.jpg`(실제 썸네일판). 구상(PLAN.md)과 검토 때 형식마다 아래 규칙을 하나씩 대 보고, 어긋나면 고치거나 이유를 PLAN.md에 적는다.
 
 **모든 형식 공통 (실루엣판에서 읽은 것)**
 - 볼 곳은 하나. 주인공(사람이나 사물) 하나와 강조 하나만 크게 둔다.
