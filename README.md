@@ -1,6 +1,6 @@
 # claude-skills
 
-영상 작업(Motion Canvas 숏츠, HyperFrames, Premiere 후처리)에 쓰는 Claude 전역 스킬 모음.
+영상 작업(Motion Canvas 숏츠, HyperFrames, Premiere 후처리, 발표 자료, 썸네일)에 쓰는 Claude 전역 스킬 모음.
 이 저장소 하나를 `~/.claude/skills`와 `~/.agents/skills` 두 곳에 junction으로 연결해서 쓴다.
 스킬을 고치면 두 곳에 같이 반영되고, 바뀐 내용은 이 저장소에 커밋한다.
 
@@ -19,6 +19,8 @@
 | `reference-links` | 대본 속 URL 정리 |
 | `dubbing-fix` | 더빙 녹음에서 꼬인 재시도를 잘라 마지막 테이크만 남기기 |
 | `live-subtitle` | 라이브 녹화 → 롱폼 SRT 자막 → Premiere 프로젝트 |
+| `presentation` | reveal.js + Vite 발표 슬라이드(옴니고딕), 유튜브 타임라인 목차 |
+| `youtube-thumbnail` | 15가지 형식 썸네일 시안과 Fabric.js 편집기(형식별 글꼴, 제목 효과) |
 
 `premiere-post-edit`, `shorts-compilation`, `shorts-landscape`에는 `F:\숏츠 편집\` 같은
 작성자 PC의 드라이브 경로가 들어 있다. 다른 PC에서는 그 경로를 자기 환경에 맞게 읽어야 한다.
@@ -46,3 +48,7 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\claude-skills\install
 3. 커밋하고 push한다. 다른 PC에서는 `git pull`만 하면 된다.
 
 `~/.claude/skills/synced`(claude.ai가 동기화하는 스킬)는 이 저장소에 넣지 않는다.
+
+`presentation`, `youtube-thumbnail`은 글꼴 파일을 담지 않는다. 옴니고딕은 사용자 라이선스 글꼴이고,
+썸네일용 무료 글꼴은 `youtube-thumbnail/SKILL.md`의 받는 곳에서 각자 받는다.
+`youtube-thumbnail/references/thumbnail-formats-15-*.jpg`(The Retention Lab 그림)도 저장소에 넣지 않는다.

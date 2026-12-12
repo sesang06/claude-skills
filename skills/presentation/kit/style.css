@@ -1,0 +1,69 @@
+/* 밝은 종이색 바탕, 글꼴은 fonts.css의 옴니고딕 */
+:root {
+  --paper: #f6f3ec;
+  --ink: #1d1d1f;
+  --mute: #6b6b70;
+  --line: #e2ddd2;
+  --card: #ffffff;
+  --accent: #2f6df6;
+  --good: #2f9e44;
+  --bad: #e03131;
+  --warm: #f59f00;
+  --r-background-color: var(--paper);
+  --r-main-color: var(--ink);
+  --r-heading-color: var(--ink);
+  --r-link-color: var(--accent);
+  --r-main-font-size: 40px;
+  --r-heading-text-transform: none;
+  --r-heading-letter-spacing: -0.02em;
+  --r-heading-font-weight: 800;
+}
+.reveal-viewport { background: var(--paper); }
+.reveal .slides { text-align: left; word-break: keep-all; overflow-wrap: break-word; }
+.reveal .slides > section, .reveal .slides > section > section {
+  width: 1920px; height: 1080px; padding: 96px 120px; box-sizing: border-box;
+}
+.reveal h1 { font-size: 150px; font-weight: 800; line-height: 1.05; margin: 0; }
+.reveal h2 { font-size: 72px; font-weight: 800; line-height: 1.2; margin: 0 0 48px; }
+.reveal .kicker { font-size: 28px; font-weight: 700; color: var(--mute); margin-bottom: 16px; letter-spacing: 0.02em; }
+
+/* 개조식 */
+.reveal ul.lines { list-style: none; margin: 0; padding: 0; }
+.reveal ul.lines li { position: relative; padding-left: 44px; font-size: 44px; font-weight: 500; line-height: 1.5; margin: 0 0 22px; }
+.reveal ul.lines li::before { content: ""; position: absolute; left: 6px; top: 0.62em; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+.reveal ul.lines.big li { font-size: 56px; }
+
+/* 레이아웃 */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; height: calc(100% - 140px); }
+.cols.wide-right { grid-template-columns: 0.85fr 1.15fr; }
+.stack-v { display: flex; flex-direction: column; gap: 40px; height: calc(100% - 140px); }
+.center { display: flex; flex-direction: column; justify-content: center; height: 100%; }
+.fill { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+
+/* 이미지 */
+.reveal img.shot { display: block; width: 100%; height: auto; object-fit: contain; max-width: 100%; max-height: 780px; margin: 0 auto; border-radius: 20px; border: 2px solid var(--line); box-shadow: 0 20px 60px rgba(0,0,0,0.08); background: #fff; }
+.reveal img.plain { display: block; max-width: 100%; max-height: 100%; margin: 0 auto; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.pair img.shot { max-height: 540px; }
+
+/* 카드 */
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 28px; padding: 56px 60px; }
+.card .label { font-size: 34px; font-weight: 800; color: var(--mute); margin-bottom: 18px; }
+.card p { margin: 0; font-size: 50px; line-height: 1.45; font-weight: 600; }
+.chip { display: inline-block; font-size: 34px; font-weight: 700; padding: 12px 30px; border-radius: 999px; background: var(--ink); color: #fff; }
+.chip.soft { background: #e8eefc; color: var(--accent); }
+
+/* 도식 공통 */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.tiles.three { grid-template-columns: repeat(3, 1fr); }
+.tile { background: #fff; border: 2px solid var(--line); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.tile .vis { height: 210px; width: 100%; display: flex; align-items: center; justify-content: center; }
+.tile .vis img { max-height: 100%; max-width: 100%; }
+.tile .name { font-size: 32px; font-weight: 700; }
+.box { display: inline-flex; align-items: center; justify-content: center; width: 70px; height: 70px; border: 3px solid var(--ink); background: #fff; font-size: 30px; font-weight: 700; }
+.arrow { font-size: 44px; color: var(--mute); font-weight: 700; }
+.big-num { font-size: 96px; font-weight: 800; line-height: 1.1; }
+.calc { font-size: 56px; font-weight: 700; }
+.calc small { display: block; font-size: 34px; font-weight: 500; color: var(--mute); margin-top: 8px; }
+.src { position: absolute; right: 160px; bottom: 44px; font-size: 22px; color: var(--mute); }
+.reveal .slide-number { background: transparent; color: var(--mute); font-size: 22px; left: 40px; right: auto; bottom: 30px; }

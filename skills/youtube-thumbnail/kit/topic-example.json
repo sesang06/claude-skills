@@ -1,0 +1,53 @@
+{
+  "title": "프로그래밍 언어",
+  "title_size": 200,
+  "lead": "프로그래밍",
+  "emph": "언어",
+  "question": "주력 언어 하나면 될까?",
+  "quote": "충분히 알 필요가 있다",
+  "number": "6",
+  "unit": "개는 읽을 줄 알아야",
+  "items": [
+    [
+      "Python",
+      "#3776ab"
+    ],
+    [
+      "Java",
+      "#e76f00"
+    ],
+    [
+      "JS",
+      "#f0c419"
+    ],
+    [
+      "Go",
+      "#00add8"
+    ],
+    [
+      "Rust",
+      "#222222"
+    ],
+    [
+      "Swift",
+      "#f05138"
+    ]
+  ],
+  "pick": 3,
+  "left": [
+    "Java",
+    "#e76f00"
+  ],
+  "right": [
+    "Python",
+    "#3776ab"
+  ],
+  "card": "example-card.svg",
+  "zoom": "주력 언어 하나",
+  "bg": [
+    "#1d4a8a",
+    "#0b1a3a",
+    "#050b1a"
+  ],
+  "looks": {}
+}

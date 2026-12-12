@@ -1,0 +1,75 @@
+@font-face { font-family: "OmniGothic"; src: url("../public/fonts/OmniGothic-055.ttf"); font-weight: 750 1000; }
+@font-face { font-family: "OmniGothic"; src: url("../public/fonts/OmniGothic-045.ttf"); font-weight: 600 749; }
+@font-face { font-family: "OmniGothic"; src: url("../public/fonts/OmniGothic-035.ttf"); font-weight: 450 599; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+body { font-family: "OmniGothic", sans-serif; word-break: keep-all; }
+.t { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+
+/* 배경: 흐린 코드 벽 */
+.code {
+  position: absolute; inset: -40px; padding: 40px 60px;
+  font: 600 34px/1.55 "OmniGothic"; color: #7fa7ff; white-space: pre;
+  filter: blur(3px); opacity: .55;
+}
+.code .k { color: #ff7ab8; } .code .s { color: #ffd36b; } .code .c { color: #6fe3a8; } .code .n { color: #b9a2ff; }
+.shade { position: absolute; inset: 0; }
+
+/* 빛줄기 */
+.rays {
+  position: absolute; width: 2600px; height: 2600px; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.20) 0deg 3deg, rgba(255,255,255,0) 3deg 13deg);
+  -webkit-mask: radial-gradient(circle, #000 0%, rgba(0,0,0,.6) 18%, transparent 46%);
+          mask: radial-gradient(circle, #000 0%, rgba(0,0,0,.6) 18%, transparent 46%);
+}
+.glow { position: absolute; border-radius: 50%; filter: blur(80px); }
+
+/* 반짝이 */
+.spark { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 18px 6px rgba(160,220,255,.8); }
+
+/* 캐릭터 */
+.dev { position: absolute; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 18px 40px rgba(0,0,0,.55)); }
+
+/* 제목 글씨: 굵은 흰 글씨 + 진한 테두리 + 바깥 빛 */
+.title {
+  position: absolute; left: 0; right: 0; text-align: center;
+  font-weight: 1000; letter-spacing: -0.02em; line-height: 1;
+}
+.w, .g, .b { display: inline-block; paint-order: stroke fill; }
+.w {
+  color: #fffdf6;
+  filter: drop-shadow(0 8px 0 rgba(0,0,0,.35));
+}
+.g {
+  background: #ffe414;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 0; position: relative;
+}
+/* 금색 글씨의 테두리는 뒤에 같은 글자를 한 번 더 깔아서 만든다 */
+.gwrap { position: relative; display: inline-block; }
+.gwrap .under {
+  position: absolute; inset: 0; color: #2a1600;
+  filter: drop-shadow(0 8px 0 rgba(0,0,0,.35));
+}
+.b {
+  color: #2f6df6; -webkit-text-stroke: 20px #fff; paint-order: stroke fill;
+  filter: drop-shadow(0 8px 0 rgba(0,0,0,.18));
+}
+
+/* 작은 띠 글씨 */
+.kicker {
+  position: absolute; font-weight: 900; color: #fff; padding: 14px 34px 16px; border-radius: 16px;
+  font-size: 64px; letter-spacing: -0.01em; box-shadow: 0 10px 30px rgba(0,0,0,.4);
+}
+
+/* 사진 카드 */
+.card { position: absolute; border-radius: 22px; overflow: hidden; border: 8px solid #fff; box-shadow: 0 30px 60px rgba(0,0,0,.55); background: #fff; }
+.card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.card svg { display: block; width: 100%; height: 100%; }
+/* 테두리 그림자가 글자 상자 밖으로 나가 잘리지 않게 여백을 준다 */
+.w, .g, .gwrap .under { padding: 34px 26px; }
+.title .w, .title .gwrap { margin: -34px -26px; }
+.gwrap .g { display: inline-block; }
+.title svg.ttl { display: inline-block; vertical-align: bottom; overflow: visible; }

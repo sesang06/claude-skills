@@ -1,0 +1,16 @@
+/* 글꼴은 전부 옴니고딕 — 본문·제목·코드·숫자 모두 */
+@font-face { font-family: "OmniGothic"; src: url("/fonts/OmniGothic-015.ttf") format("truetype"); font-weight: 100 349; font-display: block; }
+@font-face { font-family: "OmniGothic"; src: url("/fonts/OmniGothic-025.ttf") format("truetype"); font-weight: 350 449; font-display: block; }
+@font-face { font-family: "OmniGothic"; src: url("/fonts/OmniGothic-035.ttf") format("truetype"); font-weight: 450 599; font-display: block; }
+@font-face { font-family: "OmniGothic"; src: url("/fonts/OmniGothic-045.ttf") format("truetype"); font-weight: 600 749; font-display: block; }
+@font-face { font-family: "OmniGothic"; src: url("/fonts/OmniGothic-055.ttf") format("truetype"); font-weight: 750 1000; font-display: block; }
+
+:root {
+  --r-main-font: "OmniGothic", sans-serif;
+  --r-heading-font: "OmniGothic", sans-serif;
+  --r-code-font: "OmniGothic", sans-serif;
+}
+.reveal, .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6,
+.reveal pre, .reveal code, .reveal kbd, .reveal .slide-number, .reveal input, .reveal button {
+  font-family: "OmniGothic", sans-serif;
+}
