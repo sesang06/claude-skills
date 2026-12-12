@@ -44,7 +44,7 @@ html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; backgro
 .hf-chip-signal { border-style: dashed; }
 .hf-seg { display: inline; }
 
-/* 나노 바나나로 만든 흰 바탕 jpg 아이콘은 곱하기로 바탕에 녹인다 */
+/* 생성한 흰 바탕 jpg 아이콘은 곱하기로 바탕에 녹인다 */
 .hf-icon { mix-blend-mode: multiply; }
 
 /* shadcn/ui 토큰 (new-york-v4 neutral). 1920 화면에 맞게 반경만 키움 */
