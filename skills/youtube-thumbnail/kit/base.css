@@ -1,0 +1,51 @@
+/* 썸네일 공용 스타일. thumb.css 다음에 불러온다. 각 형식 HTML은 이걸 바탕으로 그때그때 새로 짠다. */
+@font-face { font-family: "OmniGothic"; src: url("/fonts/OmniGothic-055.ttf"); font-weight: 750 1000; }
+@font-face { font-family: "OmniGothic"; src: url("/fonts/OmniGothic-035.ttf"); font-weight: 100 749; }
+@font-face { font-family: "Gmarket"; src: url("/fonts/display/GmarketSansBold.woff"); font-weight: 100 1000; }
+@font-face { font-family: "SBAggro"; src: url("/fonts/display/SBAggroB.woff"); font-weight: 100 1000; }
+@font-face { font-family: "Jalnan"; src: url("/fonts/display/Jalnan.woff"); font-weight: 100 1000; }
+@font-face { font-family: "BlackHanSans"; src: url("/fonts/display/BlackHanSans-Regular.ttf"); font-weight: 100 1000; }
+@font-face { font-family: "PretendardBlack"; src: url("/fonts/display/Pretendard-Black.otf"); font-weight: 100 1000; }
+@font-face { font-family: "DoHyeon"; src: url("/fonts/display/DoHyeon-Regular.ttf"); font-weight: 100 1000; }
+
+/* 제목 효과: .title(또는 조상)에 붙인다. thumb.js outlined()가 --t-* 변수를 읽어 SVG 글자로 그린다.
+   .w 흰 글씨, .gold 노란 글씨. 색을 바꿀 때는 --t-fill. */
+.s-clean   { --t-stroke: .12; --t-rim: none; --t-shadow: 0.03 0.05 rgba(0,0,0,.85); }
+.s-thin    { --t-stroke: .08; --t-rim: none; --t-shadow: 0.02 0.04 rgba(0,0,0,.8); }
+.s-extrude { --t-stroke: .09; --t-rim: none; --t-skew: -9; --t-extrude: 8 0.008 0.012 #5a1f00; }
+.s-grad    { --t-stroke: .16; --t-rim: none; --t-shadow: 0 0.06 #000; --t-grad: #fff36b #ff8a00; }
+.s-ink     { --t-stroke: 0; --t-rim: none; --t-fill: #111; }
+.s-heavy   { --t-stroke: .22; --t-rim: wide; }
+.title.l   { right: auto; text-align: left; }
+.title.r   { left: auto; text-align: right; }
+
+/* 배경 */
+.bg { position: absolute; inset: 0; }
+.fade { position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(rgba(3,6,16,0), rgba(3,6,16,.92)); }
+/* 스톡 사진 배경: <div class="photo" style="background-image:url(../assets/photos/x.jpg)"></div> (어둡게 덮어 글자가 읽히게) */
+.photo { position: absolute; inset: 0; background: center / cover no-repeat; }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,10,25,.85), rgba(5,10,25,.35)); }
+
+/* 로고 칩: <span class="chip" style="--c:#3776ab"><i><img src="../assets/logos/python.svg"></i>Python</span> */
+.chip {
+  position: absolute; display: inline-flex; align-items: center; gap: .32em; white-space: nowrap; line-height: 1;
+  padding: .2em .62em .2em .2em; border-radius: 999px; background: var(--c, #2f6df6); color: #fff;
+  border: .09em solid #fff; font-family: "Gmarket"; box-shadow: 0 .22em .5em rgba(0,0,0,.45);
+}
+.chip.nologo { padding-left: .62em; }
+.chip.ink { color: #1a1a1a; }
+.chip i { display: grid; place-items: center; width: 1.32em; height: 1.32em; border-radius: 50%; background: #fff; flex: none; }
+.chip i img { width: 70%; height: 70%; object-fit: contain; }
+.row { position: absolute; display: flex; align-items: center; justify-content: center; gap: 28px; }
+.row .chip { position: static; }
+/* 로고만 크게: <img class="logo" src="../assets/logos/go.svg"> */
+.logo { position: absolute; filter: drop-shadow(0 14px 24px rgba(0,0,0,.5)); }
+.disc { position: absolute; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 20px 40px rgba(0,0,0,.45); border: 10px solid #fff; }
+.disc img { width: 64%; height: 64%; object-fit: contain; }
+
+/* 띠, 말풍선, 표시 */
+.band { position: absolute; background: #c8f73a; }
+.bubble { position: absolute; background: #fff; border-radius: 48px; box-shadow: 0 18px 40px rgba(0,0,0,.45); display: grid; place-items: center; }
+.bubble::after { content: ""; position: absolute; bottom: -34px; left: var(--tail, 30%); border: 22px solid transparent; border-top: 36px solid #fff; border-bottom: 0; }
+.svgcard { position: absolute; border-radius: 22px; overflow: hidden; border: 10px solid #fff; box-shadow: 0 30px 60px rgba(0,0,0,.55); background: #fff; }
+.svgcard svg { display: block; width: 100%; height: auto; }

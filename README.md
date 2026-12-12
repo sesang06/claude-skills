@@ -20,7 +20,7 @@
 | `dubbing-fix` | 더빙 녹음에서 꼬인 재시도를 잘라 마지막 테이크만 남기기 |
 | `live-subtitle` | 라이브 녹화 → 롱폼 SRT 자막 → Premiere 프로젝트 |
 | `presentation` | reveal.js + Vite 발표 슬라이드(옴니고딕), 유튜브 타임라인 목차 |
-| `youtube-thumbnail` | 15가지 형식 썸네일 시안과 Fabric.js 편집기(형식별 글꼴, 제목 효과) |
+| `youtube-thumbnail` | 주제마다 15가지 형식을 구상하고 형식마다 HTML로 짜는 썸네일 시안(theSVG 로고, 스톡 사진 MCP) |
 
 `premiere-post-edit`, `shorts-compilation`, `shorts-landscape`에는 `F:\숏츠 편집\` 같은
 작성자 PC의 드라이브 경로가 들어 있다. 다른 PC에서는 그 경로를 자기 환경에 맞게 읽어야 한다.
