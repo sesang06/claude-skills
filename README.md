@@ -30,6 +30,12 @@
 `dubbing-fix`, `live-subtitle`은 스킬 파일만 여기 있고, 실행하는 파이썬 스크립트(`dubfix/`, `livesub/`)와
 `.venv`, API 키 `.env`는 `~/필사` 작업 폴더에 있다. 그 폴더가 없는 PC에서는 동작하지 않는다.
 
+## 제작 샘플
+
+`youtube-thumbnail`로 만든 썸네일 시안 15장(주제: 프로그래밍 언어). 형식마다 주제에 맞게 구상하고 HTML을 따로 짰고, 언어 로고는 theSVG, 05, 11, 14의 배경은 Unsplash 사진이다. 구상 계획은 [`kit/example-lang/PLAN.md`](skills/youtube-thumbnail/kit/example-lang/PLAN.md).
+
+![썸네일 시안 15장](skills/youtube-thumbnail/references/example-contact-sheet.png)
+
 ## 설치
 
 ```powershell
