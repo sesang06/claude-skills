@@ -30,6 +30,8 @@ description: 유튜브 썸네일 시안 만들기. 영상 주제와 대본을 �
 ## 재료 가져오기 (MCP)
 - **로고: theSVG MCP** (`@thesvg/mcp-server`, 사용자 설정에 `thesvg`로 등록). 8천 개쯤의 브랜드, 클라우드 아이콘을 찾아 SVG를 준다. 브랜드마다 default, mono, light, dark, wordmark 판이 있다. 흰 원판이나 밝은 바탕에 올릴 때 default가 흰색이면(Go, Rust 등) `light` 판을 쓴다. MCP가 없으면 같은 곳에서 직접 받는다: `https://cdn.jsdelivr.net/gh/glincker/thesvg@v0.6.0/public/icons/<slug>/<판>.svg`. `thumbnails/assets/logos/<slug>.svg`로 저장하고 SOURCES.md에 라이선스(theSVG 표기)를 적는다(예: `kit/logos/SOURCES.md`).
 - **사진: stock-images MCP** (`stock-images-mcp`, 사용자 설정에 `stock-images`로 등록). Pexels, Unsplash, Pixabay를 한 번에 찾고 받는다. 키는 사용자가 직접 발급해 Windows 사용자 환경 변수 `PEXELS_API_KEY`, `UNSPLASH_API_KEY`, `PIXABAY_API_KEY`에 넣는다(Claude는 키를 받거나 입력하지 않는다). 받는 위치는 `STOCK_IMAGES_DOWNLOAD_DIR`(없으면 `./downloads`). 받은 사진은 `thumbnails/assets/photos/`로 옮기고 작가, 출처 주소, 라이선스를 SOURCES.md에 적는다. Unsplash는 작가 이름 표기가 권장이다.
+- MCP가 아직 안 뜬 세션(키를 넣은 직후 등)에서는 API를 직접 부른다. 키는 사용자 환경 변수에서 읽고 출력하지 않는다(PowerShell: `[Environment]::GetEnvironmentVariable('UNSPLASH_API_KEY','User')`, 헤더 `Authorization: Client-ID <키>`). `search/photos?orientation=landscape&query=...`로 후보를 찾아 작은 미리보기 모아보기로 직접 보고 고른다. 받을 때는 Unsplash API 규칙대로 그 사진의 `links.download_location`을 한 번 부르고, `urls.raw`에 `&w=1920&h=1080&fit=crop&q=82`를 붙여 받는다. PowerShell 5의 `Invoke-RestMethod`는 작가 이름의 한글, 폴란드어 글자 등을 깨뜨리므로 SOURCES.md를 확인한다.
+- 사진은 글자와 다투지 않게 `.photo soft`(살짝 흐리게)로 깔고, 사진이 어두우면 `light`(덮개를 옅게)를 더한다. 사진 파일은 저장소에 올리지 않는다(예시 출처: `kit/example-lang/PHOTOS.md`).
 - 키가 없으면 사진 없이 직접 그린 배경(그라데이션, SVG 풍경, 코드 카드)으로 만든다.
 
 ## base.css 부품
@@ -44,7 +46,7 @@ description: 유튜브 썸네일 시안 만들기. 영상 주제와 대본을 �
   | `s-heavy` | 예전 굵은 검정 + 흰 테두리 | 쓰지 않음(글꼴 차이가 안 보이고 투박) |
   글꼴: G마켓(깔끔), SB 어그로(힘, 기울임과 잘 맞음), 잘난체(둥글고 귀여움), Black Han Sans(포스터).
 - **로고:** `.chip`(색 알약 + 흰 원 속 로고 + 이름, `--c`로 색, JS처럼 밝은 색은 `ink`), `.row`(칩 한 줄, 너비를 넘지 않게 글자 크기로 맞춤), `.disc`(흰 원판 속 로고), `.logo`(로고만).
-- **바탕:** `.bg`(직접 그라데이션), `.fade`(아래 어둡게), `.photo`(스톡 사진, 왼쪽을 어둡게 덮음), `.glow`.
+- **바탕:** `.bg`(직접 그라데이션), `.fade`(아래 어둡게), `.photo`(스톡 사진, 왼쪽을 어둡게 덮음, `soft` 흐리게, `light` 덮개 옅게), `.glow`.
 - **기타:** `.dev`(자캐), `.svgcard` + `data-svg="../assets/x.svg"`(kit.js가 인라인으로 넣어 SVG 글자에 웹폰트가 먹게), `.bubble`(말풍선, `--tail`로 꼬리 위치), `.band`(라임 띠).
 
 ## 15가지 형식

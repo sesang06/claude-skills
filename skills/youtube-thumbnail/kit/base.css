@@ -24,6 +24,8 @@
 .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(rgba(3,6,16,0), rgba(3,6,16,.92)); }
 /* 스톡 사진 배경: <div class="photo" style="background-image:url(../assets/photos/x.jpg)"></div> (어둡게 덮어 글자가 읽히게) */
 .photo { position: absolute; inset: 0; background: center / cover no-repeat; }
+.photo.light::after { background: linear-gradient(90deg, rgba(5,10,25,.55), rgba(5,10,25,.2)); }
+.photo.soft { inset: -24px; filter: blur(5px) saturate(1.15); }
 .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,10,25,.85), rgba(5,10,25,.35)); }
 
 /* 로고 칩: <span class="chip" style="--c:#3776ab"><i><img src="../assets/logos/python.svg"></i>Python</span> */
