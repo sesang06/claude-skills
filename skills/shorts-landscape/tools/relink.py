@@ -9,6 +9,7 @@ to the copy. Originals are never moved or deleted.
 Naming rules (basename only) — same as the existing source folders:
   녹음 (N).m4a|mp3|wav   -> <제목> 원본 (녹음 N).ext   (원본이 여러 개여도 녹음 번호로 구분)
   녹음 (N)_내보내기.mp3   -> <제목> 내레이션.mp3         (이미 있으면 '내레이션 2', '내레이션 3' ...)
+  녹음 (N)_보정[k].wav    -> <제목> 내레이션.wav  (dubbing-fix 결과; .srt는 '자막')
   녹음 (N).srt           -> <제목> 자막.srt             (이미 있으면 '자막 2', '자막 3' ...)
   anything else          -> same file name
   --rename overrides a single file's new name.
@@ -86,7 +87,7 @@ def target_name(path):
     if b in RENAMES: return RENAMES[b]
     m = re.fullmatch(re.escape(TITLE) + r' 추가 원본 \(녹음 (\d+)\)\.(\w+)', b)
     if m: return f'{TITLE} 원본 (녹음 {m.group(1)}).{m.group(2)}'
-    m = re.fullmatch(r'녹음 \((\d+)\)(?: \(\d+\))?(_내보내기)?\.(\w+)', b)
+    m = re.fullmatch(r'녹음 \((\d+)\)(?: \(\d+\))?(_내보내기|_보정\d*)?\.(\w+)', b)
     if m:
         n, exported, ext = m.group(1), m.group(2), m.group(3).lower()
         if ext == 'srt': return numbered('자막', ext)
@@ -111,7 +112,7 @@ for e in pis.values():
         if me is not None: items_by_media.setdefault(me.attrib['ObjectUID'], []).append(e)
 
 prjdir = os.path.dirname(os.path.abspath(OUTP))
-plan, missing = [], []
+plan, missing, planned = [], [], {}
 for uid, me in sorted(media.items(), key=lambda kv: kv[1].findtext('FilePath')):
     fp = me.findtext('FilePath')
     if not re.match(r'^[A-Za-z]:\\', fp): continue
@@ -124,8 +125,9 @@ for uid, me in sorted(media.items(), key=lambda kv: kv[1].findtext('FilePath')):
         plan.append((me, fp, dst, 'rename')); existing.append(new); continue
     if any(inside(fp, d) for d in ALLOWED): continue
     if not os.path.exists(fp): missing.append(fp); continue
+    if fp in planned: plan.append((me, fp, planned[fp], 'same')); continue  # several Media for one file
     dst, how = place(fp, target_name(fp))
-    plan.append((me, fp, dst, how)); existing.append(os.path.basename(dst))
+    plan.append((me, fp, dst, how)); existing.append(os.path.basename(dst)); planned[fp] = dst
 
 print(f'[{ENTRY}] 시퀀스 {len(seqs)}개, 미디어 {len(media)}개, 정리할 파일 {len(plan) + len(missing)}개')
 for me, fp, dst, how in plan:

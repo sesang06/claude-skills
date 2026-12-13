@@ -281,3 +281,21 @@
 - `F:\영상 편집\젤다 분석 공유\` = `젤다 분석.xml`(pathurl 3개 → 패키지 경로, 시퀀스 이름 젤다 분석), `젤다 분석 자막.srt`, `읽어주세요.txt`,
   `젤다 분석 소스\오디오\{젤다 분석 원본 (녹음 213).m4a, 젤다 분석 내레이션.mp3(213_내보내기), 젤다 분석 원본 (녹음 220).m4a}`.
 - `F:\영상 편집\젤다 분석\`은 빈 폴더라 건드리지 않음.
+## 편집 후 정리: 힉스필드 · ai파인튜닝 (롱폼) + 청크 4의 186 (2026-12-13)
+- `longrelink.py` 수정: `--keepbin=_스타일|브금|효과음|모션 오버레이|채널`처럼 `|`로 여러 루트 빈 유지(템플릿에서 시작한 프로젝트용, 이름 바꾸기는 하나일 때만). 같은 파일을 가리키는 Media가 여럿이면 한 번만 복사하고 모두 그 사본에 연결(전에는 ` (2)`…로 중복 복사됨).
+- 힉스필드: `무제.prproj` → `힉스필드.prproj`(번호 228 = isekai-workflow NARRATION_PLAN의 녹음 228). 복사 2개 → `힉스필드 소스\228 힉스필드\{영상,자막}`: Downloads `isekai-workflow 2026-11-29 02.46.mp4`(HyperFrames 렌더), `.hyperframes-studio\isekai-workflow\assets\audio\narration_final.srt`. 템플릿 빈은 링크 그대로. 백업 `_백업\힉스필드 무제 before-longrelink.prproj`, 경로맵 `힉스필드 소스 경로맵.json`.
+- ai파인튜닝: 최신본 `무제_오디오복원.prproj` → `ai파인튜닝.prproj`(번호 242). 옛 `무제.prproj`(12-05)는 손대지 않음. 복사 23개(Media 48개) → `ai파인튜닝 소스\242 ai파인튜닝\{영상,오디오,이미지,자막}`: `녹음 (242) 시로 파인튜닝 분리\{더빙.wav,효과음.wav,자막.srt}`, Downloads `시로 파인튜닝 2026-12-05 23.16.mp4`(HyperFrames 렌더), F:\동영상 방송 녹화 5개·디지몬/록맨 OP, F:\라이브편집 AI 버튜버 만담 후보 srt 4개, F:\캡처 9개. 백업 `_백업\ai파인튜닝 무제_오디오복원 before-longrelink.prproj`, 경로맵 `ai파인튜닝 소스 경로맵.json`.
+- 확인: 두 프로젝트 integrity 백업과 같음(uid만 새 빈 수만큼 증가, hashes without data 0, dangling Second 1은 원래부터), 다시 dry → 정리할 파일 0개.
+- 청크 4 `relink.py 186`: StarCraft Remastered Terran 4 영상 복사, 커미션 png 5개는 186 폴더의 같은 크기 파일에 연결. 백업 `before-relink-186`, integrity 같음, 다시 dry 0개.
+- 남은 것: 청크 4의 새 숏츠 10편(빈 저장소/프레임/군중/카툰/고전게임/모자/깊이감/셰이더/공격타이밍/ui, 녹음 204·207·209·212·221·225·247 등)은 제목·번호가 export_list에 없어 정리 못 함. 161은 export_list 이름 끝의 `?` 때문에 소스 폴더(`?` 없음)를 못 찾아 relink가 멈춤.
+
+## 청크 4 새 숏츠 10편 등록·경로 정리 (2026-12-13)
+- 제목은 채널 업로드 제목에서 해시태그·`?`를 뺀 것, 번호 = 녹음 번호(빈 안의 녹음/보정 파일로 확인). `export_list.json`에 추가(백업 `export_list.json.bak-before-204-249`), 소스 폴더 생성.
+  - 204 그림자를 만드는 게임의 신기한 기법(빈 저장소, 녹음 (204)) · 207 게임 프레임에 숨겨진 게임의 시간 계산법(프레임) · 209 게임 속 대도시에 사람이 없는 이유(군중) · 212 3D 게임이 카툰 렌더링하는 법(카툰) · 221 고전 애니 감성을 게임이 재현하는 법(고전게임, 시퀀스 03) · 225 머리통을 밀어버리는 게임의 모자 착용법(모자, 시퀀스 04) · 235 2D 게임이 깊이감을 주는 비법(깊이감, parallax-depth) · 241 게임 그래픽을 만드는 신기한 최적화 기법(셰이더, fragment-shader-short) · 247 게임 UI에 숨겨진 신기한 디자인 원리(ui, game-cognitive-load) · 249 플레이어를 봐주는 게임 몹의 공격 타이밍 조절(공격타이밍, enemy-fairness-short)
+  - 루트 빈 → `<번호> <제목>`, 메인 시퀀스 → `<제목>`(seqrename으로 내부 이름도). 백업 `before-name-204-249`.
+- `relink.py` 수정: `녹음 (N)_보정[k].wav` → `<제목> 내레이션.wav`, `_보정[k].srt` → `<제목> 자막.srt`(dubbing-fix 결과); 같은 파일의 Media 여럿은 한 번만 복사(`same`).
+- relink 10편 적용(백업 `before-relink-<번호>`). 코드 렌더 사본(다시 렌더하면 교체): 204 shadow-mapping.mp4, 207 frame-rate.mp4, 209 npc-crowd-short.mp4, 212 toon-shading-short.mp4, 221 cuphead-flower-stages.mov, 225 hat-clipping-short.mp4, 235 parallax-depth.mov, 241 fragment-shader-short.mp4, 247 game-cognitive-load.mp4 + cognitive-load-sfx-20261210-2333\효과음.wav, 249 enemy-fairness-short.mp4 + enemy-fairness-sfx-20261213-1633\효과음.wav.
+- 커미션 그림(sesang06 커미션 *.png)은 여러 숏츠가 같은 Media를 써서 한 숏츠 폴더로 옮기면 핑퐁 → 모두 `_라이브러리\캐릭터`로 연결(3-1, 3-2는 거기 복사; 미니캐 파일 이름은 NFD라 정규화해서 비교). 백업 `before-common-commission`(_공용으로 잘못 연결하기 직전 = 되돌린 기준), `before-library-character`, `-2`. 숏츠 폴더(186·193·204·207·209·221·247 등)에 생긴 커미션 사본은 이제 안 쓰지만 지우지 않음.
+- 확인: integrity 백업과 같음(hashes 0, dangling Second 1), 청크 4 모든 숏츠 relink dry 0개, rawrename 녹음 항목 0개.
+- 주의: `landscape_all.py`를 exec하는 일회용 스크립트에서 `DRY` 이름을 쓰면 exec가 덮어써 미리보기가 실제로 적용된다 → 다른 이름(MYDRY 등) 사용.
+- 남은 것: export_list의 `?` 붙은 항목(124, 135, 152, 154, 161)은 소스 폴더 이름에 `?`가 없어 relink가 못 찾음.

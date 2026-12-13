@@ -18,6 +18,7 @@ F:\\숏츠 편집\\_백업\\<제목> <원래이름> before-longrelink[-k].prproj
 --map-in   no copying: media whose path is in the map are re-pointed to the mapped copy; media under
            --keepbin stay where they are (e.g. a template's imported library); other outside media are copied.
 --keepbin  a root bin whose items are left alone (links and place); renamed to <새이름> if given.
+           Several bins: --keepbin=_스타일|브금|효과음|모션 오버레이|채널 (projects started from 템플릿).
 """
 import sys, os, re, json, shutil, gzip, copy, uuid
 here = os.path.dirname(os.path.abspath(__file__))
@@ -54,11 +55,17 @@ def children(uid):
     return [pis[i.attrib['ObjectURef']] for i in pis[uid].findall('ProjectItemContainer/Items/Item')
             if i.attrib['ObjectURef'] in pis]
 
-keep_uid = next((c.attrib['ObjectUID'] for c in children(RUID) if c.tag == 'BinProjectItem' and nm(c) == KEEPBIN), None)
-if KEEPBIN and not keep_uid: sys.exit(f'--keepbin 빈 없음: {KEEPBIN}')
+KEEPBINS = [b for b in KEEPBIN.split('|') if b]   # several root bins: --keepbin=브금|효과음|... (no rename then)
+if len(KEEPBINS) > 1 and KEEPNEW: sys.exit('--keepbin 여러 개일 때는 이름 바꾸기(=새이름) 불가')
+keep_uids = []
+for kb in KEEPBINS:
+    u = next((c.attrib['ObjectUID'] for c in children(RUID) if c.tag == 'BinProjectItem' and nm(c) == kb), None)
+    if not u: sys.exit(f'--keepbin 빈 없음: {kb}')
+    keep_uids.append(u)
+keep_uid = keep_uids[0] if keep_uids else None
 def kept(uid):
     while uid in parent:
-        if uid == keep_uid: return True
+        if uid in keep_uids: return True
         uid = parent[uid]
     return False
 
@@ -122,7 +129,7 @@ def place(fp, d, name):
 def order(kv):  # '녹음 (207).srt' before '녹음 (207) (1).srt'
     fp = kv[1].findtext('FilePath'); return (os.path.dirname(fp), re.sub(r' \((\d+)\)(?=\.\w+$)', r'~\1', fp))
 
-plan, missing, skipped = [], [], []
+plan, missing, skipped, planned = [], [], [], {}
 for uid, me in sorted(media.items(), key=order):
     fp = me.findtext('FilePath')
     if not re.match(r'^[A-Za-z]:\\', fp): continue
@@ -135,9 +142,10 @@ for uid, me in sorted(media.items(), key=order):
         plan.append((me, fp, MAPIN[fp], 'map')); continue
     if NOCOPY: continue
     if not os.path.exists(fp): missing.append(fp); continue
+    if fp in planned: plan.append((me, fp, planned[fp], 'same')); continue  # several Media for one file
     d = dest_dir(fp)
     dst, how = place(fp, d, target_name(d, os.path.basename(fp)))
-    plan.append((me, fp, dst, how)); names_in(d).add(os.path.basename(dst))
+    plan.append((me, fp, dst, how)); names_in(d).add(os.path.basename(dst)); planned[fp] = dst
 
 # ---- sequence names
 raw = [e for e in seq_items if re.fullmatch(r'녹음 \(\d+\)', nm(e) or '')]
@@ -177,7 +185,9 @@ for e in pis.values():
 outp = os.path.join(PDIR, f'{TITLE}.prproj')
 print(f'[{PRJ}] -> {outp}')
 print(f'미디어 {len(media)}개, 정리할 파일 {len(plan)}개, 시퀀스 이름 {len(seq_plan)}개, 빈 이동 {len(moves)}개')
-for me, fp, dst, how in plan: print(f'  {how:5} {fp}\n        -> {dst}')
+for me, fp, dst, how in plan:
+    if how != 'same': print(f'  {how:5} {fp}\n        -> {dst}')
+print(f'  (같은 파일을 가리키는 추가 Media {sum(h == "same" for *_, h in plan)}개는 같은 복사본으로 연결)')
 for fp in missing: print(f'  없음  {fp}  (디스크에 없어 건너뜀)')
 for fp in skipped: print(f'  보류  {fp}  (--keepbin 항목과 미디어를 공유해 건너뜀)')
 for e, o, n, s in seq_plan: print(f'  시퀀스 {o!r} ({s}s) -> {n!r}')
@@ -229,7 +239,7 @@ def attach(p, uid):
 def get_bin(path):
     cur = RUID
     for name in path:
-        nxt = next((c for c in children(cur) if c.tag == 'BinProjectItem' and nm(c) == name and c.attrib['ObjectUID'] != keep_uid), None)
+        nxt = next((c for c in children(cur) if c.tag == 'BinProjectItem' and nm(c) == name and c.attrib['ObjectUID'] not in keep_uids), None)
         if nxt is None:
             nxt = copy.deepcopy(template_bin); nxt.set('ObjectUID', str(uuid.uuid4()))
             nxt.find('ProjectItem/Name').text = name
@@ -249,7 +259,7 @@ changed = True
 while changed:  # drop bins that are now empty (never the root or the kept bin)
     changed = False
     for u, e in list(pis.items()):
-        if e.tag == 'BinProjectItem' and u != keep_uid and not e.findall('ProjectItemContainer/Items/Item'):
+        if e.tag == 'BinProjectItem' and not kept(u) and not e.findall('ProjectItemContainer/Items/Item'):
             detach(u); root.remove(e); del pis[u]; del byuid[u]; changed = True; print(f'  빈 삭제 {nm(e)}')
 if KEEPNEW: pis[keep_uid].find('ProjectItem/Name').text = KEEPNEW
 # root order: own bin, _라이브러리, kept bin, then anything else as it was
