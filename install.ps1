@@ -1,4 +1,4 @@
-# Links every folder in .\skills into ~/.claude/skills and ~/.agents/skills
+# Links every folder in .\skills into ~/.claude/skills, ~/.agents/skills and ~/.codex/skills
 # as directory junctions, so both agent homes share this one git checkout.
 # Existing real folders with the same name are moved to
 # ~/claude-skills-backup/<timestamp>/<home>/<name> (never deleted).
@@ -10,7 +10,8 @@ $ErrorActionPreference = 'Stop'
 $source = Join-Path $PSScriptRoot 'skills'
 $homes = @(
   (Join-Path $env:USERPROFILE '.claude\skills'),
-  (Join-Path $env:USERPROFILE '.agents\skills')
+  (Join-Path $env:USERPROFILE '.agents\skills'),
+  (Join-Path $env:USERPROFILE '.codex\skills')
 )
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $backupRoot = Join-Path $env:USERPROFILE "claude-skills-backup\$stamp"
