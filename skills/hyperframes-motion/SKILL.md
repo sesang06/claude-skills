@@ -1,12 +1,16 @@
 ---
 name: hyperframes-motion
-description: HyperFrames 영상의 애니메이션 키트와 규칙 — 요소 등장, 퇴장, 재배치(HFM motion.js), 장면 전환 표(SEAMS), 화려한 인트로와 절제된 본문, 긴 내용의 스크롤, 그리고 저세상개발자 자캐(상반신 포즈 6장)가 구석에 나와 자막 줄마다 flip/mirror/pop/hop/swap으로 포즈를 바꾸는 cameo. HyperFrames 장면을 만들거나 움직임을 고칠 때, "애니메이션", "등장/퇴장", "트랜지션", "전환", "재배치", "자캐", "저세상개발자", "캐릭터 넣어줘", "포즈", "플립" 등을 말할 때 사용. hyperframes-house-rules, hyperframes-light-longform과 함께 쓴다.
+description: HyperFrames 영상의 애니메이션 키트와 규칙 — 손그림 MOV 26종과 틴트, 요소 등장, 퇴장, 재배치(HFM motion.js), 장면 전환 표(SEAMS), 화려한 인트로와 절제된 본문, 긴 내용의 스크롤, 그리고 저세상개발자 자캐(상반신 포즈 6장)가 구석에 나와 자막 줄마다 flip/mirror/pop/hop/swap으로 포즈를 바꾸는 cameo. HyperFrames 장면을 만들거나 움직임을 고칠 때, "애니메이션", "등장/퇴장", "트랜지션", "전환", "재배치", "자캐", "저세상개발자", "캐릭터 넣어줘", "포즈", "플립" 등을 말할 때 사용. hyperframes-house-rules, hyperframes-light-longform과 함께 쓴다.
 ---
 
 # HyperFrames 애니메이션 (HFM 키트)
 
 사용자가 여러 영상에서 고쳐 온 움직임을 한 키트로 모은 것. 기술 규약(결정론, `window.__timelines`)은 `hyperframes-house-rules`,
 화면 스타일은 `hyperframes-light-longform`. 화면 확인은 사용자가 Studio에서 한다(프레임 캡처로 스스로 검토하지 않는다).
+
+## 손그림 모션 오버레이
+- O, X, 체크, 화살표로 관계나 선택을 짚을 때 [사용자가 고른 MOV 26종](references/handdrawn.md)을 먼저 확인한다. 1~63의 고정 번호를 사용한다. 원본 파일 앞의 번호는 폴더마다 중복된다.
+- 적절한 선을 골라 원래 필압과 투명도를 보존한다. 필요할 때 [가져오기 도구](scripts/ink_mov.py)로 방향과 색을 맞춘다. 사용자가 번호를 지정하면 해당 소스를 우선한다. 얼굴과 자막에 표식을 겹치지 않는다.
 
 ## 키트 넣기
 - `kit/motion.js` → 프로젝트 `assets/js/motion.js`로 복사, GSAP 다음에 읽는다(`window.HFM`). 장면 html에서도 같은 파일을 읽는다.
