@@ -1,0 +1,32 @@
+<!doctype html><html><head><link rel="icon" href="data:,"></head><body><script type="module">
+// One scene of a project, opened by sheet.cjs and export.cjs. ?project=&scene=&fps=&w=&h=&background=
+import {Player,Renderer,Stage,Vector2} from '@motion-canvas/core';
+const q=new URLSearchParams(location.search),only=q.get('scene'),fps=Number(q.get('fps')),background=q.get('background');
+const entry='/src/projects/'+q.get('project')+'.ts?project';
+const {default:project}=await import(/* @vite-ignore */ entry);
+// Only this scene: many scenes at once need more WebGL contexts than the browser keeps.
+project.scenes=project.scenes.filter(s=>s.name===only);
+if(project.scenes.length!==1)throw Error('no single scene '+only);
+const size=new Vector2(Number(q.get('w')),Number(q.get('h')));
+const player=new Player(project,{fps,size,resolutionScale:.5},{paused:true});
+const stage=new Stage();stage.configure({size,resolutionScale:.5,background});
+window.stage=stage;
+window.ready=new Promise(r=>player.onRecalculated.subscribe(()=>{player.deactivate();r(player.playback.duration/fps);}));
+window.seek=async s=>{await window.ready;await player.playback.seek(Math.round(s*fps));await stage.render(player.playback.currentScene,player.playback.previousScene);};
+window.errors=()=>project.logger.history.filter(e=>e.level==='error').map(e=>e.message).filter(m=>!m.startsWith('Connection timeout'));
+class FrameExporter {
+  static id='film-frames';
+  static async create(){return new FrameExporter();}
+  async handleFrame(canvas){await window.writeFrame(canvas.toDataURL('image/jpeg',.96).split(',')[1]);}
+}
+window.renderAll=async()=>{
+  await window.ready;
+  project.meta.rendering.exporter.exporters.push(FrameExporter);
+  const scene=player.playback.onScenesRecalculated.current[0];
+  const renderer=new Renderer(project);let result;
+  renderer.onFinished.subscribe(v=>result=v);
+  // Half a frame inside, so that rounding never takes in a neighbour.
+  await renderer.render({name:'film',range:[.01/fps,(scene.lastFrame-1+.01)/fps],fps,size,resolutionScale:1,background,colorSpace:'srgb',exporter:{name:FrameExporter.id,options:{}}});
+  return {result,expected:scene.lastFrame-scene.firstFrame,errors:window.errors()};
+};
+</script></body></html>

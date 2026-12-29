@@ -1,0 +1,9 @@
+{
+  "version": 0,
+  "timeEvents": [
+    {"name": "together", "targetTime": 0.4},
+    {"name": "double-speed", "targetTime": 2.4},
+    {"name": "end", "targetTime": 4.5}
+  ],
+  "seed": 17
+}

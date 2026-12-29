@@ -1,0 +1,14 @@
+{
+  "name": "<Premiere 시퀀스 이름>",
+  "plan": "~/WebstormProjects/examples/examples/anniversary/output/<영상>",
+  "fade": 0.133,
+  "source": "F:/<자료조사 폴더>/06_공식트레일러",
+  "clips": {
+    "hook-jelly": { "file": "20_J", "at": 12.0, "length": 2.62 },
+    "batman": { "file": "23", "at": 183.8, "length": 3.0, "x": 0.65, "bars": 0.41 }
+  },
+  "show": [
+    ["hook-jelly", 0, [3, 0]],
+    ["batman", ["배트맨 아캄 오리진은", 0], [17, 0]]
+  ]
+}

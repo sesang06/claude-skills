@@ -1,0 +1,21 @@
+{
+  "project": "<영상>-short",
+  "size": [1080, 1920],
+  "fps": 60,
+  "background": "#000000",
+  "band": [450, 1275],
+  "lines": 65,
+  "tail": 0,
+  "port": 9051,
+  "scenes": {
+    "dent": {
+      "file": "<영상>-dent-short",
+      "start": 0,
+      "cues": {
+        "dent-push": [5, -0.25],
+        "dent-net": ["자동차는 사실 점과", -0.05],
+        "dent-hide": [15, 0.2]
+      }
+    }
+  }
+}

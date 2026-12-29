@@ -1,17 +1,25 @@
 # claude-skills
 
-영상 작업(Motion Canvas 숏츠, HyperFrames, Premiere 후처리, 발표 자료, 썸네일)에 쓰는 Claude 전역 스킬 모음.
-이 저장소 하나를 `~/.claude/skills`와 `~/.agents/skills` 두 곳에 junction으로 연결해서 쓴다.
-스킬을 고치면 두 곳에 같이 반영되고, 바뀐 내용은 이 저장소에 커밋한다.
+영상 작업(Motion Canvas 숏츠, HyperFrames, Premiere 후처리, 발표 자료, 썸네일)에 쓰는 전역 스킬 모음.
+`install.ps1`이 이 저장소의 각 스킬을 `~/.claude/skills`, `~/.agents/skills`, `~/.codex/skills`에 연결한다.
+스킬을 한 곳에서 고치면 세 곳에 같이 반영된다.
 
-## 스킬
+## 숏폼을 만들 때
+
+| 하려는 작업 | 먼저 열 문서 |
+|---|---|
+| 모션 캔버스로 세로 영상 만들기, 장면 수정, 마커와 녹음 맞추기 | [motion-canvas-shorts](skills/motion-canvas-shorts/SKILL.md)와 [속도 비교 예제](skills/motion-canvas-shorts/kit/src) |
+| 대사에 맞는 움직임과 손그림 화살표·도형 고르기 | [motion-graphics](skills/motion-graphics/SKILL.md) |
+| 대본·WAV·SRT에서 출발해 HyperFrames 합성, 렌더 검사와 Premiere XML까지 진행하기 | [narrated-video](skills/narrated-video/SKILL.md) |
+| 겹치는 효과음을 따로 편집할 수 있도록 트랙과 클립으로 나누기 | [hyperframes-sfx](skills/hyperframes-sfx/SKILL.md) |
+
+## 다른 스킬
 
 | 스킬 | 용도 |
 |---|---|
 | `hyperframes-house-rules` | HyperFrames 작업 공통 규칙. `~/.hyperframes-studio/CLAUDE.md`가 불러온다 |
 | `hyperframes-light-longform` | 밝은 HyperFrames 롱폼 스타일과 `kit/` |
 | `hyperframes-motion` | 등장, 퇴장, 재배치, 장면 전환 키트(motion.js)와 저세상개발자 자캐 포즈 전환(cameo) |
-| `hyperframes-sfx` | earshot 효과음을 움직임에 맞춰 배치, 영상과 분리된 효과음 WAV(+더빙 WAV, 영상 시각 SRT)로 뽑기 |
 | `shorts-landscape` | 세로 숏츠를 가로(1920x1080)판으로 옮기는 절차 |
 | `shorts-compilation` | 숏츠 (가로) 시퀀스를 이어 붙인 Premiere 합본과 챕터 |
 | `premiere-post-edit` | Premiere 편집 뒤 소재 복사·이름 정리·경로 재연결 |
@@ -63,7 +71,7 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\claude-skills\install
 
 1. `skills/<이름>/SKILL.md`를 만들거나 고친다. `~/.claude/skills/<이름>`에서 고쳐도 같은 파일이다.
 2. 새 스킬이면 `install.ps1`을 다시 실행한다.
-3. 커밋하고 push한다. 다른 PC에서는 `git pull`만 하면 된다.
+3. 커밋하고 push한다. 다른 PC에서는 `git pull` 후 새 스킬이 추가됐다면 `install.ps1`을 다시 실행한다.
 
 `~/.claude/skills/synced`(claude.ai가 동기화하는 스킬)는 이 저장소에 넣지 않는다.
 

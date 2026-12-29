@@ -45,9 +45,15 @@ npx hyperframes preview --stop
 
 ## 4. 배치하고 효과음 WAV 뽑기
 ```powershell
-python ~\.claude\skills\hyperframes-sfx\tools\build-sfx.py <프로젝트 폴더>
+$out = "output/sfx-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+if (Test-Path -LiteralPath $out) { throw "이미 있는 폴더 $out" }
+python "$HOME/.claude/skills/hyperframes-sfx/tools/build-sfx.py" . --tracks --out "$out"
 ```
-- 출력: `output/sfx-<날짜-시각>/효과음.wav`(이전 결과를 덮지 않음, `--out`으로 바꿀 수 있음) + `data/sfx-cues.json`.
+- **`--tracks`를 기본으로 붙인다**(2026-12-27 사용자: 겹치는 소리 중 하나만 지울 수 있어야 함). 소리마다 클립 하나, 겹치면 다른 트랙:
+  - `효과음 (트랙 분리).xml`: Premiere에서 가져오면 소리가 하나씩 잘린 시퀀스가 된다. `클립/`의 WAV를 쓰므로 폴더째 옮긴다(XML에는 절대 경로가 적혀 있다).
+  - `트랙/NN 갈래.wav`: 트랙마다 영상 길이 WAV.
+  - `--preview`를 같이 주면 Studio 타임라인에도 클립 하나씩 들어간다. 사용자가 거기서 지우거나 옮긴 뒤에는 `--from-studio --tracks`로 그 상태 그대로 다시 뽑는다(`--preview`를 다시 돌리면 지운 것이 되살아난다).
+- 프로젝트 폴더에서 실행한다. `--out`에 새 경로를 지정해 기존 결과를 보존한다. `효과음.wav`와 `data/sfx-cues.json`을 확인한 뒤 영상·내레이션과 묶을 때는 [narrated-video](../narrated-video/SKILL.md)의 XML 절차를 따른다.
 - 규칙(공식 HyperFrames sound.md): 적게, 화면에 원인이 있는 것만. 정점은 그림보다 1프레임 뒤.
   - 장면 전환: 루트에 `const SEAMS = [["a","b","pop"|"push"|"swap"], ...]` 표가 있으면 pop=swoosh-in, push·swap=whoosh. 없으면 맞닿은 장면 경계마다 whoosh.
   - 등장 pop/zoom = pop, 큰 재배치 = 작은 whoosh(전환 0.35초 안이면 생략), 같은 종류 0.3초 안 중복은 하나만.
@@ -57,6 +63,8 @@ python ~\.claude\skills\hyperframes-sfx\tools\build-sfx.py <프로젝트 폴더>
   {"seams": "auto", "vol": {"seam": 0.55, "move": 0.3, "pop": 0.32, "click": 0.6, "rise": 0.5},
    "extra": [{"scene": "s2b", "t": 4.12, "kind": "click"}, {"at": 39.79, "kind": "rise"}]}
   ```
+  `"auto": false`면 움직임 기록 없이 `extra`만 놓는다(모션 캔버스처럼 원인이 영상 안에 있을 때). `extra`의 `kind`가 위 표에 없으면 `assets/sfx/<kind>_*.wav`를 쓰고, 일부러 겹쳐 쌓은 것은 지우지 않는다.
+  `"groups": {"충격": ["boom", "thud"], "깨짐": ["rock", "glass"]}`로 트랙을 갈래로 나눈다. 예시: `게임 파괴\tools\sfx.py`(모션 캔버스 큐와 흔들림 표에서 `extra`를 만듦).
   포인터 클릭, 인트로 섬광처럼 자동으로 못 찾는 것은 `extra`에 장면 기준(`scene`+`t`) 또는 영상 기준(`at`) 정점 시각으로 넣는다.
 - `index.html`에 예전 `SFX:BEGIN~END` 블록이 남아 있으면 경고가 뜬다. 그대로 렌더하면 효과음이 섞이므로 사용자에게 알리고 `--remove`(사용자 확인 후).
 - Studio에서 타이밍을 바꿨으면 3 → 4를 다시 돌린다.
